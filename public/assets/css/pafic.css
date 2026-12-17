@@ -1,0 +1,770 @@
+/* ==========================================================================
+   PAFIC SARL — Charte graphique (Bleu, Blanc, Rouge) & Mode Sombre Harmonisé
+   ========================================================================== */
+
+:root {
+    --pafic-bleu: #0b2d6b;
+    --pafic-bleu-fonce: #071e49;
+    --pafic-bleu-clair: #164499;
+    --pafic-rouge: #d62828;
+    --pafic-rouge-fonce: #a81c1c;
+    --pafic-blanc: #ffffff;
+    --pafic-gris-doux: #f5f7fb;
+    --pafic-texte: #1e293b;
+    --pafic-bordure: rgba(11, 45, 107, 0.12);
+}
+
+/* Défilement fluide natif vers les ancres (#section) */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--pafic-texte);
+    background-color: var(--pafic-blanc);
+    overflow-x: hidden;
+    margin: 0;
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Barre tricolore & Navigation (auto-masquante au scroll)
+   -------------------------------------------------------------------------- */
+.pafic-top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--pafic-bleu) 0% 50%, var(--pafic-rouge) 50% 100%);
+    transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-pafic-hero {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--pafic-bleu-fonce);
+    box-shadow: 0 4px 18px rgba(7, 30, 73, 0.35);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease,
+                background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.55s ease;
+    will-change: transform;
+}
+
+.navbar-pafic-hero.is-hidden {
+    transform: translateY(-100%);
+    box-shadow: none;
+}
+
+.navbar-pafic-hero .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.04em;
+    transition: color 0.25s ease;
+}
+
+.navbar-pafic-hero .nav-link:hover,
+.navbar-pafic-hero .nav-link.active {
+    color: #ff6b6b;
+}
+
+/* --------------------------------------------------------------------------
+   Bouton icône Mode Sombre / Mode Clair — Transition fluide
+   -------------------------------------------------------------------------- */
+.pafic-theme-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.45s ease;
+}
+
+.pafic-theme-btn:hover {
+    transform: translateY(-1px) scale(1.08);
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.pafic-theme-btn:active {
+    transform: scale(0.9);
+}
+
+.pafic-theme-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+}
+
+.pafic-theme-btn.is-animating {
+    animation: paficThemeSwitchBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes paficThemeSwitchBounce {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    40% {
+        transform: scale(1.2) rotate(35deg);
+    }
+    75% {
+        transform: scale(0.95) rotate(-10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.pafic-theme-icon-wrap {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pafic-icon-moon,
+.pafic-icon-sun {
+    position: absolute;
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                color 0.4s ease;
+}
+
+html:not(.pafic-dark) .pafic-icon-moon {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+}
+
+html:not(.pafic-dark) .pafic-icon-sun {
+    opacity: 0;
+    transform: translateY(8px) rotate(-110deg) scale(0.4);
+}
+
+html.pafic-dark .pafic-icon-moon {
+    opacity: 0;
+    transform: translateY(-8px) rotate(110deg) scale(0.4);
+}
+
+html.pafic-dark .pafic-icon-sun {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+    color: #fbbf24;
+}
+
+html.pafic-dark .pafic-theme-btn {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fbbf24;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.18);
+}
+
+html.pafic-dark .pafic-theme-btn:hover {
+    background: rgba(245, 158, 11, 0.24);
+    border-color: #fbbf24;
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   Boutons & Badges identitaires
+   -------------------------------------------------------------------------- */
+.btn-pafic-primary {
+    background-color: var(--pafic-rouge);
+    border-color: var(--pafic-rouge);
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color 0.3s ease,
+                border-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.2s ease,
+                box-shadow 0.3s ease;
+}
+
+.btn-pafic-primary:hover,
+.btn-pafic-primary:focus {
+    background-color: var(--pafic-rouge-fonce);
+    border-color: var(--pafic-rouge-fonce);
+    color: #ffffff;
+}
+
+.btn-pafic-outline {
+    border: 2px solid var(--pafic-bleu);
+    color: var(--pafic-bleu);
+    font-weight: 600;
+    background-color: transparent;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.btn-pafic-outline:hover,
+.btn-pafic-outline:focus {
+    background-color: var(--pafic-bleu);
+    color: #ffffff;
+}
+
+.pafic-badge-rouge {
+    background-color: var(--pafic-rouge);
+    color: #ffffff;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    display: inline-block;
+    font-weight: 700;
+    transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Section Hero Vidéo plein écran
+   -------------------------------------------------------------------------- */
+.pafic-video-hero {
+    position: relative;
+    min-height: calc(100vh - 62px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background-color: var(--pafic-bleu-fonce);
+    color: #ffffff;
+    transition: background-color 0.55s ease;
+}
+
+.pafic-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.pafic-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(7, 30, 73, 0.65) 0%,
+        rgba(7, 30, 73, 0.35) 55%,
+        rgba(7, 30, 73, 0.45) 100%
+    );
+    z-index: 1;
+    transition: background 0.55s ease;
+}
+
+.pafic-hero-lockup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    animation: paficHeroEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pafic-hero-emblem {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+}
+
+.pafic-hero-vline {
+    width: 2px;
+    height: 86px;
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.pafic-slogan-pill {
+    background-color: #ffffff;
+    color: var(--pafic-bleu-fonce);
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    padding: 0.25rem 0.65rem;
+    border-radius: 0.45rem;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.pafic-slogan-word {
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.pafic-hero-pillars {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.pafic-welcome-banner {
+    max-width: 760px;
+    background-color: rgba(11, 45, 107, 0.92);
+    border-bottom: 4px solid var(--pafic-rouge);
+    color: #ffffff;
+    padding: 0.85rem 1.75rem;
+    font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+    letter-spacing: 0.02em;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    transition: background-color 0.55s ease, border-color 0.55s ease;
+}
+
+@keyframes paficHeroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Sections & Cartes
+   -------------------------------------------------------------------------- */
+.pafic-section-alt {
+    background-color: var(--pafic-gris-doux);
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.55s ease;
+}
+
+.pafic-card {
+    border: 1px solid var(--pafic-bordure);
+    border-top: 4px solid var(--pafic-bleu);
+    border-radius: 0.75rem;
+    background-color: var(--pafic-blanc);
+    transition: transform 0.25s ease,
+                box-shadow 0.3s ease,
+                border-top-color 0.45s ease,
+                background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.55s ease,
+                color 0.55s ease;
+}
+
+.pafic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(11, 45, 107, 0.12);
+    border-top-color: var(--pafic-rouge);
+}
+
+.pafic-geo-box {
+    background: linear-gradient(120deg, var(--pafic-bleu) 0%, var(--pafic-bleu-fonce) 100%);
+    color: #ffffff;
+    border-left: 6px solid var(--pafic-rouge);
+    border-radius: 0.75rem;
+    transition: background 0.55s ease, border-color 0.55s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Preloader, Transition de page & Scroll Reveal
+   -------------------------------------------------------------------------- */
+#pafic-preloader {
+    position: fixed;
+    inset: 0;
+    background-color: var(--pafic-blanc);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#pafic-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pafic-spinner {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 4px solid rgba(11, 45, 107, 0.15);
+    border-top-color: var(--pafic-bleu);
+    border-right-color: var(--pafic-rouge);
+    animation: paficSpin 0.85s linear infinite;
+}
+
+@keyframes paficSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pafic-page-transition {
+    animation: paficFadeIn 0.4s ease both;
+}
+
+@keyframes paficFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pafic-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.pafic-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.pafic-reveal-delay-1 { transition-delay: 0.08s; }
+.pafic-reveal-delay-2 { transition-delay: 0.16s; }
+.pafic-reveal-delay-3 { transition-delay: 0.24s; }
+
+/* --------------------------------------------------------------------------
+   Footer (Mode clair par défaut + transition vers le mode sombre)
+   -------------------------------------------------------------------------- */
+.pafic-footer {
+    background-color: var(--pafic-bleu-fonce, #071e49);
+    color: rgba(255, 255, 255, 0.88);
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pafic-footer-text {
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.55s ease;
+}
+
+.pafic-footer-bottom {
+    color: rgba(255, 255, 255, 0.75);
+    transition: color 0.55s ease;
+}
+
+.pafic-footer a:not(.btn) {
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pafic-footer a:not(.btn):hover {
+    color: #ff6b6b;
+}
+
+.pafic-social-link {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pafic-social-link:hover {
+    background-color: var(--pafic-rouge);
+    border-color: var(--pafic-rouge);
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   MODE SOMBRE — Fond sombre profond (#0c0f14) & palette harmonisée
+   ========================================================================== */
+html.pafic-dark {
+    --dark-bg: #0c0f14;
+    --dark-surface: #141923;
+    --dark-card: #19202c;
+    --dark-elevated: #202938;
+    --dark-text: #eef2f6;
+    --dark-muted: #98a2b3;
+    --dark-border: rgba(255, 255, 255, 0.09);
+    --dark-accent: #f59e0b;
+    --dark-accent-hover: #d97706;
+    --dark-secondary: #38bdf8;
+}
+
+html.pafic-dark body {
+    background-color: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+html.pafic-dark .pafic-top-bar {
+    background: linear-gradient(90deg, var(--dark-accent) 0% 50%, var(--dark-secondary) 50% 100%);
+}
+
+html.pafic-dark .navbar-pafic-hero {
+    background-color: rgba(12, 15, 20, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--dark-border);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+html.pafic-dark .navbar-pafic-hero .nav-link:hover,
+html.pafic-dark .navbar-pafic-hero .nav-link.active {
+    color: var(--dark-accent);
+}
+
+html.pafic-dark .pafic-video-hero {
+    background-color: var(--dark-bg);
+}
+
+html.pafic-dark .pafic-hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(12, 15, 20, 0.84) 0%,
+        rgba(12, 15, 20, 0.56) 55%,
+        rgba(12, 15, 20, 0.72) 100%
+    );
+}
+
+html.pafic-dark .pafic-slogan-pill {
+    background-color: var(--dark-accent);
+    color: #0c0f14;
+}
+
+html.pafic-dark .pafic-welcome-banner {
+    background-color: rgba(20, 25, 35, 0.94);
+    border: 1px solid var(--dark-border);
+    border-bottom: 4px solid var(--dark-accent);
+    color: var(--dark-text);
+}
+
+html.pafic-dark .pafic-section-alt {
+    background-color: var(--dark-surface);
+    border-top: 1px solid var(--dark-border);
+    border-bottom: 1px solid var(--dark-border);
+}
+
+html.pafic-dark .pafic-card {
+    background-color: var(--dark-card);
+    border-color: var(--dark-border);
+    border-top-color: var(--dark-accent);
+    color: var(--dark-text);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+html.pafic-dark .pafic-card:hover {
+    border-top-color: var(--dark-secondary);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+html.pafic-dark .pafic-card h2,
+html.pafic-dark .pafic-card h3,
+html.pafic-dark .pafic-card h4,
+html.pafic-dark .pafic-card h5,
+html.pafic-dark .pafic-card h6,
+html.pafic-dark section h2 {
+    color: var(--dark-text) !important;
+}
+
+html.pafic-dark .text-dark {
+    color: var(--dark-text) !important;
+}
+
+html.pafic-dark .text-muted {
+    color: var(--dark-muted) !important;
+}
+
+html.pafic-dark .bg-white {
+    background-color: var(--dark-card) !important;
+    color: var(--dark-text) !important;
+}
+
+html.pafic-dark .alert-light {
+    background-color: var(--dark-card);
+    border-color: var(--dark-border) !important;
+    color: var(--dark-text);
+}
+
+html.pafic-dark .btn-pafic-primary {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+    color: #0c0f14;
+    font-weight: 700;
+}
+
+html.pafic-dark .btn-pafic-primary:hover,
+html.pafic-dark .btn-pafic-primary:focus {
+    background-color: var(--dark-accent-hover);
+    border-color: var(--dark-accent-hover);
+    color: #0c0f14;
+}
+
+html.pafic-dark .btn-pafic-outline {
+    border-color: var(--dark-secondary);
+    color: var(--dark-secondary);
+}
+
+html.pafic-dark .btn-pafic-outline:hover,
+html.pafic-dark .btn-pafic-outline:focus {
+    background-color: var(--dark-secondary);
+    border-color: var(--dark-secondary);
+    color: #0c0f14;
+}
+
+html.pafic-dark .pafic-badge-rouge {
+    background-color: var(--dark-accent);
+    color: #0c0f14;
+}
+
+html.pafic-dark .pafic-geo-box {
+    background: linear-gradient(125deg, #161d29 0%, #0c0f14 100%);
+    border: 1px solid var(--dark-border);
+    border-left: 6px solid var(--dark-accent);
+}
+
+html.pafic-dark .pafic-factory-card {
+    background: linear-gradient(180deg, var(--dark-card) 0%, var(--dark-surface) 100%);
+    border-color: var(--dark-secondary);
+}
+
+html.pafic-dark .form-control,
+html.pafic-dark .form-select {
+    background-color: var(--dark-elevated);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.25s ease;
+}
+
+html.pafic-dark .form-control:focus,
+html.pafic-dark .form-select:focus {
+    background-color: var(--dark-elevated);
+    border-color: var(--dark-accent);
+    color: var(--dark-text);
+    box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.22);
+}
+
+html.pafic-dark .form-control::placeholder {
+    color: var(--dark-muted);
+}
+
+html.pafic-dark .modal-content {
+    background-color: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    color: var(--dark-text);
+}
+
+/* Impact visible et fluide du mode sombre sur le footer */
+html.pafic-dark .pafic-footer {
+    background-color: #05070b;
+    border-top: 2px solid var(--dark-accent);
+    color: var(--dark-text);
+}
+
+html.pafic-dark .pafic-footer-text,
+html.pafic-dark .pafic-footer-bottom {
+    color: var(--dark-muted);
+}
+
+html.pafic-dark .pafic-footer a:not(.btn):hover {
+    color: var(--dark-accent);
+}
+
+html.pafic-dark .pafic-social-link {
+    background-color: var(--dark-card);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+html.pafic-dark .pafic-social-link:hover {
+    background-color: var(--dark-accent);
+    border-color: var(--dark-accent);
+    color: #0c0f14 !important;
+}
+
+@media (max-width: 767.98px) {
+    .pafic-hero-vline {
+        display: none;
+    }
+
+    .pafic-video-hero {
+        min-height: 78vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    .pafic-top-bar,
+    .navbar-pafic-hero,
+    .pafic-theme-btn,
+    .pafic-icon-moon,
+    .pafic-icon-sun,
+    .pafic-card,
+    .pafic-section-alt,
+    .pafic-footer,
+    .pafic-reveal {
+        transition: none;
+    }
+
+    .navbar-pafic-hero.is-hidden {
+        transform: none;
+    }
+
+    .pafic-page-transition,
+    .pafic-spinner,
+    .pafic-hero-lockup,
+    .pafic-theme-btn.is-animating {
+        animation: none;
+    }
+
+    .pafic-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+/* Bouton Menu mobile (.navbar-toggler) */
+.pafic-menu-toggler {
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    color: #ffffff;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.pafic-menu-toggler:hover,
+.pafic-menu-toggler:focus {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff !important;
+    box-shadow: none;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-pafic-hero .navbar-collapse.show {
+        display: block;
+    }
+}
