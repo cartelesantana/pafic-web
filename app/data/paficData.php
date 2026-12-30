@@ -14,6 +14,7 @@ final class PaficData
             ['label' => 'Production', 'url' => 'production.php'],
             ['label' => 'Points de vente', 'url' => 'points-de-vente.php'],
             ['label' => 'Contact', 'url' => 'contact.php'],
+            ['label' => 'Carriere', 'url' => 'carrieres.php'],
         ];
     }
 
