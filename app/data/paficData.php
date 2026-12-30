@@ -87,8 +87,8 @@ final class PaficData
             'adresse' => 'Zone Industrielle de Leboudi (Site de production — pas un point de vente)',
             'horaires' => 'Site industriel · Accueil sur rendez-vous / logistique',
             'telephone' => '+237 6 00 00 00 00',
-            'lat' => 3.8885,
-            'lng' => 11.4842,
+            'lat' => 3.909143,
+            'lng' => 11.448848,
             'note_exception' => 'Exception : le site de Leboudi est notre usine de production et non un point de vente grand public.',
             'images' => [
                 'assets/img/usine/leboudi-usine-1.jpg',
